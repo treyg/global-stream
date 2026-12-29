@@ -1,0 +1,10 @@
+[build]
+  base = "."
+  command = ""
+  publish = "netlify-redirect"
+
+[[redirects]]
+  from = "/*"
+  to = "https://globalstream.ing/:splat"
+  status = 301
+  force = true
