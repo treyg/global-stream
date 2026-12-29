@@ -202,6 +202,7 @@ export default {
       popHistory: [],
       trendingPeople: [],
       page: 1,
+      lang: "en-US",
       include_adult: false,
       include_video: false,
     };
@@ -234,14 +235,14 @@ export default {
     },
     async getPopAction() {
       const response = await fetch(
-        `${this.STATIC_TOP_API}?api_key=${process.env.VUE_APP_TMDB_API_KEY}&language=${this.lang}&region=${this.selectedRegionAction}&with_genres=28`
+        `${this.STATIC_GEN_API}?api_key=${process.env.VUE_APP_TMDB_API_KEY}&language=${this.lang}&region=${this.selectedRegionAction}&with_genres=28`
       );
       const data = await response.json();
       this.popAction = data.results;
     },
     async getPopComedy() {
       const response = await fetch(
-        `${this.STATIC_GEN_API}?api_key=${process.env.VUE_APP_TMDB_API_KEY}&language=${this.lang}&region=${this.selectedRegionAction}&with_genres=35`
+        `${this.STATIC_GEN_API}?api_key=${process.env.VUE_APP_TMDB_API_KEY}&language=${this.lang}&region=${this.selectedRegionComedy}&with_genres=35`
       );
       const data = await response.json();
       this.popComedy = data.results;
