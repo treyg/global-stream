@@ -103,6 +103,7 @@ import WatchProviders from "../components/WatchProviders.vue";
 import MediaCard from "../components/MediaCard.vue";
 import PersonCard from "../components/PersonCard.vue";
 import LocationModal from "../components/LocationModal.vue";
+import { setPageMeta } from "../pageMeta";
 export default {
   name: "MediaShow",
   components: { WatchProviders, MediaCard, PersonCard, LocationModal },
@@ -232,6 +233,18 @@ export default {
       this.placesToWatch.sort((a, b) => a.country.localeCompare(b.country));
       this.showModal = true;
     },
+    updatePageMeta() {
+      const name = this.mediaInfo.title || this.mediaInfo.name;
+      // Skip if the request failed or the user has left the page
+      if (!name || this.$route.params.id !== this.mediaID) {
+        return;
+      }
+      const year = this.releaseDate ? ` (${this.releaseDate.slice(0, 4)})` : "";
+      setPageMeta({
+        title: `Where to Stream ${name}${year}`,
+        description: `See which services stream ${name}${year}, and in which countries.`,
+      });
+    },
     checkMediaType() {
       if (this.$route.params.mediaType === undefined) {
         this.mediaType = "movie";
@@ -271,6 +284,7 @@ export default {
     await this.populateMediaInfo();
     this.findProviders();
     this.getDirectors();
+    this.updatePageMeta();
   },
   beforeMount() {
     this.checkMediaType();

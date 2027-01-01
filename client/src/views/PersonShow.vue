@@ -56,6 +56,7 @@
 <script>
 import PersonCard from "../components/PersonCard.vue";
 import MediaCard from "../components/MediaCard.vue";
+import { setPageMeta } from "../pageMeta";
 export default {
   name: "PersonShow",
   components: { PersonCard, MediaCard },
@@ -88,6 +89,13 @@ export default {
   },
   created: async function () {
     await this.fetchPersonInfo();
+    // Skip if the request failed or the user has left the page
+    if (this.person.name && this.$route.params.id === this.personID) {
+      setPageMeta({
+        title: `${this.person.name} Movies`,
+        description: `Browse movies with ${this.person.name} and find where to stream them.`,
+      });
+    }
   },
 };
 </script>

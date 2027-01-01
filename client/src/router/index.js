@@ -5,6 +5,7 @@ import MyList from '../views/MyList.vue'
 import Home from '../views/Home.vue'
 import MediaShow from '../views/MediaShow.vue'
 import PersonShow from '../views/PersonShow.vue'
+import { setPageMeta, setCanonical } from '../pageMeta'
 
 Vue.use(VueRouter)
 
@@ -17,15 +18,22 @@ const routes = [
   {
     path: '/about',
     name: 'About',
-    component: About
+    component: About,
+    meta: { title: 'About' }
   },
   {
     path: '/my-list',
     name: 'MyList',
-    component: MyList
+    component: MyList,
+    meta: { title: 'My List' }
+  },
+  // Old link format. Cloudflare encodes the "=", which breaks direct visits.
+  {
+    path: '/:mediaType/:id/lang=:lang',
+    redirect: '/:mediaType/:id/:lang'
   },
   {
-    path: '/:mediaType/:id/lang=:lang/',
+    path: '/:mediaType/:id/:lang',
     name: 'MediaShow',
     component: MediaShow
   },
@@ -33,9 +41,22 @@ const routes = [
 ]
 
 const router = new VueRouter({
-  //mode: "history",
-  // base: process.env.BASE_URL,
+  mode: 'history',
   routes
+})
+
+// Forward links from before the move to history mode, such as /#/about
+router.beforeEach((to, from, next) => {
+  if (to.path === '/' && to.hash.startsWith('#/')) {
+    next({ path: to.hash.slice(1), replace: true })
+  } else {
+    next()
+  }
+})
+
+router.afterEach((to) => {
+  setPageMeta(to.meta)
+  setCanonical(to.path)
 })
 
 export default router
