@@ -10,7 +10,7 @@
       Global Stream provides a free and open-source alternative to sites like
       Just Watch or IMDB. If you have a feature request or suggestion, please
       feel free to open an issue on
-      <a href="https://github.com/treyg/movie-app/issues" target="_blank"
+      <a href="https://github.com/treyg/global-stream/issues" target="_blank"
         >Github</a
       >.
     </p>
