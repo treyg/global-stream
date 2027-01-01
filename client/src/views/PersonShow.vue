@@ -27,8 +27,8 @@
               :key="credit.credit_id"
               :id="credit.id"
               :lang="language"
-              :title="credit.title"
-              :type="credit.media_type"
+              :title="credit.title || credit.name"
+              :mediaType="credit.media_type"
               :vote_average="credit.vote_average"
               :poster_path="`${img_base_url}${credit.poster_path}`"
             />
@@ -41,8 +41,8 @@
               :key="credit.credit_id"
               :id="credit.id"
               :lang="language"
-              :title="credit.title"
-              :type="credit.media_type"
+              :title="credit.title || credit.name"
+              :mediaType="credit.media_type"
               :vote_average="credit.vote_average"
               :poster_path="`${img_base_url}${credit.poster_path}`"
             />

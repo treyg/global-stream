@@ -10,6 +10,7 @@
         :title="item.title"
         :lang="item.lang"
         :id="item.id"
+        :mediaType="item.type"
         ><template slot="removeBtn">
           <button @click="removeMedia(item.id)" class="remove-btn">
             <img src="../assets/x-symbol.svg" alt="" />
