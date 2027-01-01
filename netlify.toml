@@ -3,6 +3,12 @@
   command = ""
   publish = "netlify-redirect"
 
+# Must come before the catch-all: browsers reject a redirected service worker.
+[[redirects]]
+  from = "/service-worker.js"
+  to = "/service-worker.js"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "https://globalstream.ing/:splat"
